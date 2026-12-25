@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EVA, a project by Ian Alvarado</title>
+  <meta name="description" content="EVA, a Windows assistant that runs on your own PC and asks before it acts. Try the approval cards.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EVA, a project by Ian Alvarado">
+  <meta property="og:description" content="EVA, a Windows assistant that runs on your own PC and asks before it acts. Try the approval cards.">
+  <meta name="theme-color" content="#0e1517">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="scripts/common.js" defer></script>
+  <script src="scripts/eva.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap bar">
+    <a class="name" href="index.html">Ian Alvarado</a>
+    <nav aria-label="Main">
+      <a href="eva.html" aria-current="page">EVA</a>
+      <a href="i-reel.html">I Reel</a>
+      <a href="ufc.html">UFC</a>
+      <a href="earlier.html">Earlier</a>
+      <a href="https://github.com/IanAc24">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+      <noscript><p class="nojs">The demos need JavaScript, which is turned off in your browser.</p></noscript>
+      <article class="card c-eva">
+        <header>
+          <h1>EVA</h1>
+          <p>A Windows assistant that runs on your own PC. It asks before it writes files, opens apps or sends anything out.</p>
+          <p>Private project, in final testing. I built it by directing a team of AI coding agents.</p>
+          <p class="stack">December 2026 · Python, Electron, React, TypeScript, SQLite</p>
+        </header>
+        <div class="demo eva" id="eva">
+          <p class="eva-top"><span>EVA</span> <span id="eva-state">Idle</span></p>
+          <div class="row" role="group" aria-label="Ask EVA" id="asks">
+            <button type="button" data-ask="timer">Set a 10 minute timer</button>
+            <button type="button" data-ask="cloud">Ask Claude to review my plan</button>
+            <button type="button" data-ask="app">Open my music app</button>
+          </div>
+          <div class="eva-main" id="eva-main" aria-live="polite">
+            <p class="eva-line">What do you need?</p>
+          </div>
+        </div>
+      </article>
+    <p class="stack note">The demo is a small remake for this page, with made-up data.</p>
+    <div class="detail">
+      <section>
+        <h2>What it does</h2>
+        <ul>
+          <li>Chats in English or Spanish with a model that runs on the PC</li>
+          <li>Listens for a wake word and answers out loud</li>
+          <li>Keeps timers, reminders, lists, notes, a calendar and projects</li>
+          <li>Shows what it remembers, so you can edit or erase it</li>
+          <li>Keeps private chats behind a PIN</li>
+        </ul>
+      </section>
+      <section>
+        <h2>How it stays safe</h2>
+        <dl>
+          <dt>You approve on a card</dt>
+          <dd>Writing files, opening apps and sending data all wait for a card on screen. Voice can’t approve one.</dd>
+          <dt>One part decides</dt>
+          <dd>A Python core makes the decisions, and the window only shows what the core says.</dd>
+          <dt>Helpers are kept apart</dt>
+          <dd>Speech, weather and the app launcher each run on their own, with their own firewall rule.</dd>
+          <dt>One key stops everything</dt>
+          <dd>A Kill key works at any moment.</dd>
+        </dl>
+      </section>
+    </div>
+    <nav class="pager" aria-label="More projects"><a href="earlier.html">← Earlier projects</a><a href="i-reel.html">I Reel →</a></nav>
+  </main>
+
+  <footer class="wrap" id="contact">
+    <h2>Contact</h2>
+    <p><a href="mailto:ianac2424@gmail.com">ianac2424@gmail.com</a></p>
+  </footer>
+</body>
+</html>

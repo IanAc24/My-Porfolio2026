@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UFC Command Center, a project by Ian Alvarado</title>
+  <meta name="description" content="UFC Command Center tracks fight picks and ranks analysts by profit, not wins. Try the ranking.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UFC Command Center, a project by Ian Alvarado">
+  <meta property="og:description" content="UFC Command Center tracks fight picks and ranks analysts by profit, not wins. Try the ranking.">
+  <meta name="theme-color" content="#0e1517">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="scripts/common.js" defer></script>
+  <script src="scripts/ufc.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap bar">
+    <a class="name" href="index.html">Ian Alvarado</a>
+    <nav aria-label="Main">
+      <a href="eva.html">EVA</a>
+      <a href="i-reel.html">I Reel</a>
+      <a href="ufc.html" aria-current="page">UFC</a>
+      <a href="earlier.html">Earlier</a>
+      <a href="https://github.com/IanAc24">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+      <noscript><p class="nojs">The demos need JavaScript, which is turned off in your browser.</p></noscript>
+      <article class="card c-ufc">
+        <header>
+          <h1>UFC Command Center</h1>
+          <p>Tracks fight picks from several analysts and ranks them by the money they make, not by how often they win.</p>
+          <p>I designed and directed it and checked the data. Claude wrote the code.</p>
+          <p class="stack">December 2026 · React, Vite, Three.js, Recharts, Node</p>
+        </header>
+        <div class="demo board">
+          <div class="row" role="group" aria-label="Rank analysts by" id="rank">
+            <button type="button" data-by="wins" aria-pressed="true">Rank by wins</button>
+            <button type="button" data-by="profit" aria-pressed="false">Rank by profit</button>
+          </div>
+          <ol id="analysts"></ol>
+          <p id="verdict" aria-live="polite"></p>
+        </div>
+      </article>
+    <p class="stack note">The demo is a small remake for this page, with made-up data: ten $10 picks per analyst.</p>
+    <div class="detail">
+      <section>
+        <h2>What it does</h2>
+        <ul>
+          <li>Logs every pick and grades it against the official result</li>
+          <li>Ranks analysts by what they earn on what they put in</li>
+          <li>Compares two fighters stat by stat</li>
+          <li>Has an AI analyst that picks only when the odds look wrong, and can pass</li>
+          <li>Keeps the history of every week</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Problems solved</h2>
+        <dl>
+          <dt>Numbers you can trust</dt>
+          <dd>A missing stat shows as “not logged”, never as zero. The 41 fights of the first three events were checked against official results.</dd>
+          <dt>Safe saving</dt>
+          <dd>Data lives in spreadsheet files. Each save is all or nothing, with backups and a log of changes.</dd>
+          <dt>A heavy page that opens fast</dt>
+          <dd>The first screen appears in about a tenth of a second. The 3D background and photos load after it.</dd>
+          <dt>Checked by tests</dt>
+          <dd>130 automated tests cover the math, the saving and the security checks.</dd>
+        </dl>
+      </section>
+    </div>
+    <nav class="pager" aria-label="More projects"><a href="i-reel.html">← I Reel</a><a href="earlier.html">Earlier projects →</a></nav>
+  </main>
+
+  <footer class="wrap" id="contact">
+    <h2>Contact</h2>
+    <p><a href="mailto:ianac2424@gmail.com">ianac2424@gmail.com</a></p>
+  </footer>
+</body>
+</html>

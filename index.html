@@ -3,64 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ian’s projects</title>
-  <meta name="description" content="Web and mobile projects, each with a small demo to try.">
+  <title>Ian Alvarado, projects</title>
+  <meta name="description" content="Web, phone and Windows apps by Ian Alvarado, with demos you can try in the browser.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ian’s projects">
-  <meta property="og:description" content="Web and mobile projects, each with a small demo to try.">
+  <meta property="og:title" content="Ian Alvarado, projects">
+  <meta property="og:description" content="Web, phone and Windows apps by Ian Alvarado, with demos you can try in the browser.">
   <meta name="theme-color" content="#0e1517">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap bar">
-    <p class="name">Ian</p>
+    <a class="name" href="index.html" aria-current="page">Ian Alvarado</a>
     <nav aria-label="Main">
+      <a href="eva.html">EVA</a>
+      <a href="i-reel.html">I Reel</a>
+      <a href="ufc.html">UFC</a>
+      <a href="earlier.html">Earlier</a>
       <a href="https://github.com/IanAc24">GitHub</a>
-      <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="main" class="wrap" tabindex="-1">
     <div class="intro">
       <h1>Projects</h1>
-      <p>Try the small demos.</p>
+      <p>Web, phone and Windows apps. Open one to try its demo.</p>
     </div>
-
-    <div class="grid">
-      <article class="card c-eva">
-        <header>
-          <h2>EVA</h2>
-          <p>A Windows assistant that runs on your own PC. It asks before it writes files, opens apps or sends anything out.</p>
-          <p>Private project, in final testing. I built it by directing a team of AI coding agents.</p>
-          <p class="stack">December 2026 · Python, Electron, React, TypeScript, SQLite</p>
-        </header>
-        <div class="demo eva" id="eva">
-          <p class="eva-top"><span>EVA</span> <span id="eva-state">Idle</span></p>
-          <div class="eva-main" id="eva-main" aria-live="polite">
-            <p class="eva-line">What do you need?</p>
-          </div>
-          <div class="row" role="group" aria-label="Ask EVA" id="asks">
-            <button type="button" data-ask="timer">Set a 10 minute timer</button>
-            <button type="button" data-ask="cloud">Ask Claude to review my plan</button>
-            <button type="button" data-ask="app">Open my music app</button>
-          </div>
+    <div class="tiles">
+      <article class="tile c-eva">
+        <div class="tile-text">
+          <h2><a href="eva.html">EVA</a></h2>
+          <p>A Windows assistant that asks before it acts.</p>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="approval"><p class="warn">Data leaves this PC</p><p class="ask">Send this task to the cloud?</p><p class="fake"><span>Deny</span><span class="approve">Approve</span></p></div>
         </div>
       </article>
-
-      <article class="card c-reel">
-        <header>
-          <h2>I Reel</h2>
-          <p>A Windows player for whole folders of videos, music and pictures. Your phone is the remote, with nothing to install.</p>
-          <p>I designed and directed it, and Claude wrote the code.</p>
-          <p class="stack">December 2026 · Electron, JavaScript, FFmpeg, SQLite, WebRTC</p>
-        </header>
-        <div class="demo reel" id="reel" data-film="0">
-          <div class="screen">
-            <svg class="scene" viewBox="0 0 640 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <article class="tile c-reel">
+        <div class="tile-text">
+          <h2><a href="i-reel.html">I Reel</a></h2>
+          <p>A media player with your phone as the remote.</p>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="screen" data-film="0"><svg class="scene" viewBox="0 0 640 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop class="sky-1" offset="0"/><stop class="sky-2" offset="0.65"/></linearGradient></defs>
               <rect width="640" height="380" fill="url(#sky)"/>
               <circle class="sun" id="sun" cx="400" cy="120" r="36"/>
@@ -68,200 +55,42 @@
               <path class="near" d="M0 250 L90 215 L180 255 L290 210 L380 250 L480 205 L560 245 L640 220 V380 H0Z"/>
               <path class="city" d="M0 230 H45 V170 H95 V215 H130 V140 H185 V200 H230 V160 H285 V225 H325 V130 H380 V190 H425 V155 H480 V215 H520 V175 H575 V205 H640 V380 H0Z"/>
               <rect class="ground" y="290" width="640" height="90"/>
-            </svg>
-            <p class="subs" id="subs"><span></span><span lang="es"></span></p>
-          </div>
-          <div class="remote" role="group" aria-label="Phone remote">
-            <p class="film" id="film"></p>
-            <p class="time" id="time"></p>
-            <div class="track"><span id="played"></span></div>
-            <div class="keys">
-              <button type="button" id="reel-prev" aria-label="Previous film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5 9 12l10 7z"/></svg></button>
-              <button type="button" id="reel-play" class="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5l11 7-11 7z"/><path class="i-pause" d="M8 5v14M16 5v14"/></svg></button>
-              <button type="button" id="reel-next" aria-label="Next film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
-            </div>
-            <button type="button" class="subs-key" id="reel-subs" aria-pressed="true">Subtitles</button>
-          </div>
+            </svg></div>
         </div>
       </article>
-
-      <article class="card c-ufc">
-        <header>
-          <h2>UFC Command Center</h2>
-          <p>Tracks fight picks from several analysts and ranks them by the money they make, not by how often they win.</p>
-          <p>I designed and directed it and checked the data. Claude wrote the code.</p>
-          <p class="stack">December 2026 · React, Vite, Three.js, Recharts, Node</p>
-        </header>
-        <div class="demo board">
-          <div class="row" role="group" aria-label="Rank analysts by" id="rank">
-            <button type="button" data-by="wins" aria-pressed="true">Rank by wins</button>
-            <button type="button" data-by="profit" aria-pressed="false">Rank by profit</button>
-          </div>
-          <ol id="analysts"></ol>
-          <p id="verdict" aria-live="polite"></p>
+      <article class="tile c-ufc">
+        <div class="tile-text">
+          <h2><a href="ufc.html">UFC Command Center</a></h2>
+          <p>Ranks fight analysts by profit, not wins.</p>
+        </div>
+        <div class="art" aria-hidden="true">
+          <ol class="mini"><li><span>Kai</span><span class="bar-track"><span class="bar-fill w4"></span></span><span>+$20</span></li><li><span>Zoe</span><span class="bar-track"><span class="bar-fill w1"></span></span><span>+$5</span></li><li><span>Nina</span><span class="bar-track"><span class="bar-fill w1 loss"></span></span><span>−$4</span></li><li><span>Rob</span><span class="bar-track"><span class="bar-fill w2 loss"></span></span><span>−$10</span></li></ol>
         </div>
       </article>
-
-      <article class="card c-pig">
-        <header>
-          <h2><a href="https://github.com/IanAc24/Finance_App">Personal finance app</a></h2>
-          <p>Shows how much you can spend each day and helps you save. Built with one teammate; I led the design and interface.</p>
-          <p class="stack">October 2026 · React, Vite, Firebase, SQLite</p>
-        </header>
-        <div class="demo">
-          <div class="pig" id="pig">
-            <svg viewBox="0 0 240 200" role="img" aria-label="Piggy bank that fills as you save">
+      <article class="tile c-pig">
+        <div class="tile-text">
+          <h2><a href="earlier.html">Earlier projects</a></h2>
+          <p>Eight more, from a finance app back to my first web pages.</p>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="pig"><svg viewBox="0 0 240 200" aria-hidden="true">
               <defs><clipPath id="belly"><ellipse cx="116" cy="120" rx="78.5" ry="56.5"/></clipPath></defs>
               <ellipse class="pig-shadow" cx="116" cy="193" rx="80" ry="5.5"/>
               <rect class="pig-line pig-soft" x="66" y="156" width="24" height="32" rx="12"/>
               <rect class="pig-line pig-soft" x="142" y="156" width="24" height="32" rx="12"/>
               <path class="pig-line" d="M38 114 C22 114 17 91 31 89 C41 88 43 98 35 99"/>
               <ellipse class="pig-soft" cx="116" cy="120" rx="80" ry="58"/>
-              <g clip-path="url(#belly)"><rect class="pig-level" id="pig-level" x="30" y="60" width="172" height="122"/></g>
+              <g clip-path="url(#belly)"><rect class="pig-level" x="30" y="60" width="172" height="122"/></g>
               <ellipse class="pig-line" cx="116" cy="120" rx="80" ry="58"/>
               <rect class="pig-line pig-soft" x="186" y="102" width="32" height="30" rx="13"/>
               <circle class="pig-dot" cx="210" cy="110" r="2.6"/><circle class="pig-dot" cx="210" cy="124" r="2.6"/>
               <path class="pig-line pig-soft" d="M136 76 L150 47 L177 82"/>
               <circle class="pig-dot" cx="166" cy="104" r="4.4"/>
               <rect class="pig-slot" x="79" y="57.5" width="42" height="10" rx="5"/>
-            </svg>
-            <span class="coin" id="coin" aria-hidden="true">$</span>
-          </div>
-          <div class="pig-side">
-            <p class="big" id="saved">$60</p>
-            <p id="goal" aria-live="polite">$40 to go for a $100 goal</p>
-            <div class="row">
-              <button class="btn" type="button" id="deposit">Save $10</button>
-              <button class="btn quiet" type="button" id="withdraw">Take $10</button>
-            </div>
-          </div>
+            </svg></div>
         </div>
       </article>
-
-      <article class="card c-spend">
-        <header>
-          <h2><a href="https://github.com/IanAc24/Projects/tree/main/FinanceApp">Finance tracker for phones</a></h2>
-          <p>Log a purchase and see the total.</p>
-          <p class="stack">December 2025 · React Native, C#, AWS</p>
-        </header>
-        <div class="demo">
-          <form class="phone" id="spend">
-            <p class="big" id="spent">$27.50</p>
-            <ul id="purchases" aria-label="Purchases"></ul>
-            <div class="row">
-              <input name="what" maxlength="18" placeholder="Bought" aria-label="What you bought" required>
-              <input class="short" name="cost" type="number" min="0.01" max="9999" step="0.01" placeholder="$" aria-label="Price in dollars" required>
-              <button class="btn small" type="submit">Add</button>
-            </div>
-          </form>
-        </div>
-      </article>
-
-      <article class="card c-team">
-        <header>
-          <h2><a href="https://github.com/IanAc24/Projects/tree/main/project-Hiroshima">Hiroshima E-Sports</a></h2>
-          <p>A website for an e-sports team.</p>
-          <p class="stack">April 2025 · React</p>
-        </header>
-        <div class="demo">
-          <div class="team" id="team" data-look="light">
-            <img src="assets/img/team-logo.webp" width="200" height="200" loading="lazy" alt="Hiroshima E-Sports logo, a skull with a gas mask">
-            <div>
-              <div class="row" role="group" aria-label="Player role" id="roles">
-                <button type="button" aria-pressed="true">Strategist</button>
-                <button type="button" aria-pressed="false">Duelist</button>
-                <button type="button" aria-pressed="false">Vanguard</button>
-              </div>
-              <p id="heroes" aria-live="polite">Rocket, Luna, Loki, Mantis</p>
-              <button type="button" class="look" id="look">Switch to dark</button>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="card c-books">
-        <header>
-          <h2><a href="https://github.com/IanAc24/Projects/tree/main/BookStore-Final">Bookstore</a></h2>
-          <p>Manage books, authors and genres.</p>
-          <p class="stack">March 2025 · C#, ASP.NET Core MVC, SQL Server</p>
-        </header>
-        <div class="demo">
-          <div class="row" role="group" aria-label="Genre" id="genres"></div>
-          <div class="shelf" id="shelf"></div>
-          <p id="book" aria-live="polite">Pick a book from the shelf.</p>
-        </div>
-      </article>
-
-      <article class="card c-chat">
-        <header>
-          <h2><a href="https://github.com/IanAc24/Projects/tree/main/WEBSOCKETAPP">Live chat</a></h2>
-          <p>Send a message and it shows up for everyone right away.</p>
-          <p class="stack">February 2025 · Node.js, Socket.IO</p>
-        </header>
-        <div class="demo">
-          <div class="chats" id="chats">
-            <form class="chat" data-user="Ana">
-              <p class="who">Ana</p>
-              <ul aria-label="Ana’s messages"></ul>
-              <div class="row"><input name="text" maxlength="60" autocomplete="off" placeholder="Write as Ana" aria-label="Write as Ana"><button class="btn small" type="submit">Send</button></div>
-            </form>
-            <form class="chat" data-user="Leo">
-              <p class="who">Leo</p>
-              <ul aria-label="Leo’s messages"></ul>
-              <div class="row"><input name="text" maxlength="60" autocomplete="off" placeholder="Write as Leo" aria-label="Write as Leo"><button class="btn small" type="submit">Send</button></div>
-            </form>
-          </div>
-        </div>
-      </article>
-
-      <article class="card c-films">
-        <header>
-          <h2><a href="https://github.com/IanAc24/Projects/tree/main/BlockBuster.WebApp">Movie catalog</a></h2>
-          <p>Browse films from a database.</p>
-          <p class="stack">February 2025 · C#, ASP.NET Core MVC</p>
-        </header>
-        <div class="demo">
-          <div class="ticket" id="ticket" aria-live="polite">
-            <p class="film-year"></p>
-            <h3></h3>
-            <p class="film-info"></p>
-          </div>
-          <div class="row"><button class="btn quiet small" type="button" id="prev">Previous</button><button class="btn quiet small" type="button" id="next">Next film</button></div>
-        </div>
-      </article>
-
-      <article class="card c-staff">
-        <header>
-          <h2><a href="https://github.com/IanAc24/Projects/tree/main/CrudOpenS">Employee records</a></h2>
-          <p>Add and remove employees, but only after signing in.</p>
-          <p class="stack">January 2025 · Node.js, Express, MongoDB</p>
-        </header>
-        <div class="demo">
-          <div class="staff" id="staff" data-locked="true">
-            <ul id="people" aria-label="Employees"></ul>
-            <form class="row" id="hire">
-              <input name="person" maxlength="20" placeholder="Name" aria-label="Employee name" required>
-              <input name="job" maxlength="20" placeholder="Job" aria-label="Job title" required>
-              <button class="btn small" type="submit">Add</button>
-            </form>
-          </div>
-          <div class="row"><button class="btn small" type="button" id="sign">Sign in to edit</button></div>
-        </div>
-      </article>
-
-      <article class="card c-first">
-        <header>
-          <h2><a href="https://github.com/IanAc24/Projects/tree/main/SE111_202440">My first web pages</a></h2>
-          <p>Where it started.</p>
-          <p class="stack">July 2024 · HTML, CSS, JavaScript</p>
-        </header>
-        <div class="demo">
-          <img src="assets/img/first-pages.webp" width="800" height="500" loading="lazy" alt="One of my first pages: a movie site with a teal background and a large film poster">
-        </div>
-      </article>
-
     </div>
-    <p class="stack note">The demos are small remakes for this page, with made-up data. Underlined titles open the real code.</p>
   </main>
 
   <footer class="wrap" id="contact">

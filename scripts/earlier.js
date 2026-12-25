@@ -1,137 +1,3 @@
-// Small demos of each project. Nothing is saved or sent anywhere.
-const $ = (id) => document.getElementById(id);
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
-
-function make(tag, text, className) {
-  const el = document.createElement(tag);
-  if (text !== undefined) el.textContent = text;
-  if (className) el.className = className;
-  return el;
-}
-
-function pressOnly(group, chosen) {
-  for (const button of group.querySelectorAll('button')) {
-    button.setAttribute('aria-pressed', String(button === chosen));
-  }
-}
-
-// EVA: safe requests run at once, the others wait for a card
-const asks = {
-  timer: { done: 'Timer set for 10 minutes. It stays on this PC, so no approval is needed.' },
-  cloud: { title: 'Send this task to the cloud?', warn: 'Data leaves this PC', detail: 'One file will be sent: plan.md', yes: 'Approved. Only plan.md was sent.', no: 'Denied. Nothing left this PC.' },
-  app: { title: 'Open the music app?', warn: 'Starts a program', detail: 'EVA can only open apps you added.', yes: 'Approved. The music app is open.', no: 'Denied. Nothing was opened.' },
-};
-function evaSays(text) {
-  $('eva-main').replaceChildren(make('p', text, 'eva-line'));
-  $('eva-state').textContent = 'Idle';
-}
-$('asks').addEventListener('click', (event) => {
-  const asked = event.target.closest('button');
-  if (!asked) return;
-  const ask = asks[asked.dataset.ask];
-  if (ask.done) return evaSays(ask.done);
-  const box = make('div', undefined, 'approval');
-  const buttons = make('div', undefined, 'row');
-  for (const [label, answer, className] of [['Deny', ask.no, ''], ['Approve', ask.yes, 'approve']]) {
-    const button = make('button', label, className);
-    button.type = 'button';
-    button.addEventListener('click', () => {
-      evaSays(answer);
-      asked.focus();
-    });
-    buttons.append(button);
-  }
-  box.append(make('p', ask.warn, 'warn'), make('h3', ask.title), make('p', ask.detail), buttons);
-  $('eva-main').replaceChildren(box);
-  $('eva-state').textContent = 'Waiting for you';
-});
-
-// I Reel: the phone controls the player. Playback runs faster than real time.
-const reel = [
-  ['Harbor Nine', 96, 27, 'Keep the harbor behind you.', 'Deja el puerto a tu espalda.'],
-  ['Night Desk', 52, 0, 'The city is still awake.', 'La ciudad sigue despierta.'],
-  ['The Long Road', 64, 0, 'One more hill, then home.', 'Una colina más y a casa.'],
-];
-let playing = 0; // which film
-let second = reel[0][2];
-let clock = null;
-const clockText = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-function showReel() {
-  const [name, length, , english, spanish] = reel[playing];
-  $('reel').dataset.film = playing;
-  $('reel').toggleAttribute('data-playing', clock !== null);
-  $('film').textContent = name;
-  $('time').textContent = clockText(second) + ' / ' + clockText(length);
-  $('played').style.transform = `scaleX(${second / length})`;
-  $('sun').style.transform = `translateY(${(second / length) * 110 - 40}px)`;
-  $('subs').children[0].textContent = english;
-  $('subs').children[1].textContent = spanish;
-  $('reel-play').setAttribute('aria-label', clock === null ? 'Play' : 'Pause');
-}
-function pauseReel() {
-  clearInterval(clock);
-  clock = null;
-}
-function goToFilm(step) {
-  playing = (playing + step + reel.length) % reel.length;
-  second = 0;
-  showReel();
-}
-$('reel-play').addEventListener('click', () => {
-  if (clock !== null) pauseReel();
-  else clock = setInterval(() => {
-    second += 1;
-    if (second > reel[playing][1]) goToFilm(1);
-    else showReel();
-  }, 250);
-  showReel();
-});
-$('reel-prev').addEventListener('click', () => goToFilm(-1));
-$('reel-next').addEventListener('click', () => goToFilm(1));
-$('reel-subs').addEventListener('click', (event) => {
-  const show = $('subs').hidden;
-  $('subs').hidden = !show;
-  event.currentTarget.setAttribute('aria-pressed', String(show));
-});
-showReel();
-
-// UFC Command Center: ten $10 picks each, so profit = wins x payout - losses x $10
-const analysts = [['Nina', 8, 2], ['Rob', 6, 5], ['Zoe', 5, 11], ['Kai', 4, 20]].map(([name, wins, payout]) => {
-  const li = make('li');
-  const track = make('span', undefined, 'bar-track');
-  const fill = make('span', undefined, 'bar-fill');
-  const value = make('span');
-  track.append(fill);
-  li.append(make('span', name), track, value);
-  return { li, fill, value, wins, profit: wins * payout - (10 - wins) * 10 };
-});
-function rankBy(by) {
-  const before = new Map(analysts.map(({ li }) => [li, li.getBoundingClientRect().top]));
-  const top = Math.max(...analysts.map((a) => Math.abs(a[by])));
-  analysts.sort((a, b) => b[by] - a[by]);
-  for (const a of analysts) {
-    a.value.textContent = by === 'wins' ? a.wins + ' of 10' : (a.profit < 0 ? '−$' : '+$') + Math.abs(a.profit);
-    a.fill.classList.toggle('loss', a[by] < 0);
-    a.fill.style.transform = `scaleX(${Math.abs(a[by]) / top})`;
-  }
-  $('analysts').replaceChildren(...analysts.map((a) => a.li));
-  $('verdict').textContent = by === 'wins'
-    ? 'Nina looks like the best: 8 wins out of 10.'
-    : 'Nina picks easy favorites that pay little, so she loses money. Kai wins half as often and earns the most.';
-  if (calm.matches) return;
-  for (const { li } of analysts) {
-    const moved = before.get(li) - li.getBoundingClientRect().top;
-    if (before.get(li) && moved) li.animate([{ transform: `translateY(${moved}px)` }, { transform: 'none' }], { duration: 350, easing: 'cubic-bezier(0.77, 0, 0.175, 1)' });
-  }
-}
-$('rank').addEventListener('click', (event) => {
-  const button = event.target.closest('button');
-  if (!button || button.getAttribute('aria-pressed') === 'true') return;
-  pressOnly($('rank'), button);
-  rankBy(button.dataset.by);
-});
-rankBy('wins');
-
 // Finance app: piggy bank
 let saved = 60;
 const GOAL = 100;
@@ -139,8 +5,12 @@ function showSaved() {
   $('saved').textContent = '$' + saved;
   $('goal').textContent = saved >= GOAL ? 'Goal reached!' : `$${GOAL - saved} to go for a $${GOAL} goal`;
   $('pig-level').style.transform = `scaleY(${saved / GOAL})`;
+  // Keep keyboard focus when the button in use gets switched off
+  const held = document.activeElement;
   $('deposit').disabled = saved >= GOAL;
   $('withdraw').disabled = saved <= 0;
+  if (held === $('deposit') && held.disabled) $('withdraw').focus();
+  if (held === $('withdraw') && held.disabled) $('deposit').focus();
 }
 const at = (x, y, turn, sx = 1, sy = sx) => `translate(-50%, -50%) translate(${x}%, ${y}%) rotate(${turn}deg) scale(${sx}, ${sy})`;
 const coinIn = [
@@ -155,7 +25,9 @@ const coinOut = [
   { transform: at(135, -45, 50), opacity: 0 },
 ];
 function moveMoney(amount) {
-  saved = Math.min(GOAL, Math.max(0, saved + amount));
+  const next = Math.min(GOAL, Math.max(0, saved + amount));
+  if (next === saved) return;
+  saved = next;
   if (calm.matches) return showSaved();
   const coin = $('coin').animate(amount > 0 ? coinIn : coinOut, { duration: amount > 0 ? 500 : 350 });
   if (amount < 0) return showSaved();

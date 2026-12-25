@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earlier projects by Ian Alvarado</title>
+  <meta name="description" content="Eight earlier projects by Ian Alvarado, from a finance app back to the first web pages, with demos and code.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Earlier projects by Ian Alvarado">
+  <meta property="og:description" content="Eight earlier projects by Ian Alvarado, from a finance app back to the first web pages, with demos and code.">
+  <meta name="theme-color" content="#0e1517">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="scripts/common.js" defer></script>
+  <script src="scripts/earlier.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap bar">
+    <a class="name" href="index.html">Ian Alvarado</a>
+    <nav aria-label="Main">
+      <a href="eva.html">EVA</a>
+      <a href="i-reel.html">I Reel</a>
+      <a href="ufc.html">UFC</a>
+      <a href="earlier.html" aria-current="page">Earlier</a>
+      <a href="https://github.com/IanAc24">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="intro">
+      <h1>Earlier projects</h1>
+      <p>Newest first. Tap the buttons on the cards to try them, or open the code.</p>
+      <noscript><p class="nojs">The demos need JavaScript, which is turned off in your browser.</p></noscript>
+    </div>
+    <div class="grid">
+      <article class="card c-pig">
+        <header>
+          <h2>Personal finance app</h2>
+          <p>Shows how much you can spend each day and helps you save. Built with one teammate; I led the design and interface.</p>
+          <p class="stack">October 2026 · React, Vite, Firebase, SQLite</p>
+          <a class="code" href="https://github.com/IanAc24/Finance_App">View code<span class="sr"> for Personal finance app</span> on GitHub</a>
+        </header>
+        <div class="demo">
+          <div class="pig" id="pig">
+            <svg viewBox="0 0 240 200" role="img" aria-label="Piggy bank that fills as you save">
+              <defs><clipPath id="belly"><ellipse cx="116" cy="120" rx="78.5" ry="56.5"/></clipPath></defs>
+              <ellipse class="pig-shadow" cx="116" cy="193" rx="80" ry="5.5"/>
+              <rect class="pig-line pig-soft" x="66" y="156" width="24" height="32" rx="12"/>
+              <rect class="pig-line pig-soft" x="142" y="156" width="24" height="32" rx="12"/>
+              <path class="pig-line" d="M38 114 C22 114 17 91 31 89 C41 88 43 98 35 99"/>
+              <ellipse class="pig-soft" cx="116" cy="120" rx="80" ry="58"/>
+              <g clip-path="url(#belly)"><rect class="pig-level" id="pig-level" x="30" y="60" width="172" height="122"/></g>
+              <ellipse class="pig-line" cx="116" cy="120" rx="80" ry="58"/>
+              <rect class="pig-line pig-soft" x="186" y="102" width="32" height="30" rx="13"/>
+              <circle class="pig-dot" cx="210" cy="110" r="2.6"/><circle class="pig-dot" cx="210" cy="124" r="2.6"/>
+              <path class="pig-line pig-soft" d="M136 76 L150 47 L177 82"/>
+              <circle class="pig-dot" cx="166" cy="104" r="4.4"/>
+              <rect class="pig-slot" x="79" y="57.5" width="42" height="10" rx="5"/>
+            </svg>
+            <span class="coin" id="coin" aria-hidden="true">$</span>
+          </div>
+          <div class="pig-side">
+            <p class="big" id="saved">$60</p>
+            <p id="goal" aria-live="polite">$40 to go for a $100 goal</p>
+            <div class="row">
+              <button class="btn" type="button" id="deposit">Save $10</button>
+              <button class="btn quiet" type="button" id="withdraw">Take $10</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card c-spend">
+        <header>
+          <h2>Finance tracker for phones</h2>
+          <p>A phone app to log purchases, with a C# API and a MySQL database on AWS.</p>
+          <p class="stack">December 2025 · React Native, C#, AWS</p>
+          <a class="code" href="https://github.com/IanAc24/Projects/tree/main/FinanceApp">View code<span class="sr"> for Finance tracker for phones</span> on GitHub</a>
+        </header>
+        <div class="demo">
+          <form class="phone" id="spend">
+            <p class="big" id="spent" aria-live="polite">$27.50</p>
+            <ul id="purchases" aria-label="Purchases"></ul>
+            <div class="row">
+              <input name="what" pattern=".*\S.*" title="Type at least one letter" maxlength="18" placeholder="Bought" aria-label="What you bought" required>
+              <input class="short" name="cost" type="number" min="0.01" max="9999" step="0.01" placeholder="$" aria-label="Price in dollars" required>
+              <button class="btn small" type="submit">Add</button>
+            </div>
+          </form>
+        </div>
+      </article>
+
+      <article class="card c-team">
+        <header>
+          <h2>Hiroshima E-Sports</h2>
+          <p>A team website with player pages, championships and a dark mode.</p>
+          <p class="stack">April 2025 · React</p>
+          <a class="code" href="https://github.com/IanAc24/Projects/tree/main/project-Hiroshima">View code<span class="sr"> for Hiroshima E-Sports</span> on GitHub</a>
+        </header>
+        <div class="demo">
+          <div class="team" id="team" data-look="light">
+            <img src="assets/img/team-logo.webp" width="200" height="200" loading="lazy" alt="Hiroshima E-Sports logo, a skull with a gas mask">
+            <div>
+              <div class="row" role="group" aria-label="Player role" id="roles">
+                <button type="button" aria-pressed="true">Strategist</button>
+                <button type="button" aria-pressed="false">Duelist</button>
+                <button type="button" aria-pressed="false">Vanguard</button>
+              </div>
+              <p id="heroes" aria-live="polite">Rocket, Luna, Loki, Mantis</p>
+              <button type="button" class="look" id="look">Switch to dark</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card c-books">
+        <header>
+          <h2>Bookstore</h2>
+          <p>A website to manage books, authors and genres, stored in SQL Server.</p>
+          <p class="stack">March 2025 · C#, ASP.NET Core MVC, SQL Server</p>
+          <a class="code" href="https://github.com/IanAc24/Projects/tree/main/BookStore-Final">View code<span class="sr"> for Bookstore</span> on GitHub</a>
+        </header>
+        <div class="demo">
+          <div class="row" role="group" aria-label="Genre" id="genres"></div>
+          <div class="shelf" id="shelf"></div>
+          <p id="book" aria-live="polite">Pick a book from the shelf.</p>
+        </div>
+      </article>
+
+      <article class="card c-chat">
+        <header>
+          <h2>Live chat</h2>
+          <p>Pick a name and chat. Messages reach everyone connected right away.</p>
+          <p class="stack">February 2025 · Node.js, Socket.IO</p>
+          <a class="code" href="https://github.com/IanAc24/Projects/tree/main/WEBSOCKETAPP">View code<span class="sr"> for Live chat</span> on GitHub</a>
+        </header>
+        <div class="demo">
+          <div class="chats" id="chats">
+            <form class="chat" data-user="Ana">
+              <p class="who">Ana</p>
+              <ul aria-live="polite" aria-label="Ana’s messages"></ul>
+              <div class="row"><input name="text" maxlength="60" autocomplete="off" placeholder="Write as Ana" aria-label="Write as Ana"><button class="btn small" type="submit">Send</button></div>
+            </form>
+            <form class="chat" data-user="Leo">
+              <p class="who">Leo</p>
+              <ul aria-live="polite" aria-label="Leo’s messages"></ul>
+              <div class="row"><input name="text" maxlength="60" autocomplete="off" placeholder="Write as Leo" aria-label="Write as Leo"><button class="btn small" type="submit">Send</button></div>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <article class="card c-films">
+        <header>
+          <h2>Movie catalog</h2>
+          <p>A website to browse films, see their details and edit them.</p>
+          <p class="stack">February 2025 · C#, ASP.NET Core MVC</p>
+          <a class="code" href="https://github.com/IanAc24/Projects/tree/main/BlockBuster.WebApp">View code<span class="sr"> for Movie catalog</span> on GitHub</a>
+        </header>
+        <div class="demo">
+          <div class="ticket" id="ticket" aria-live="polite">
+            <p class="film-year"></p>
+            <h3></h3>
+            <p class="film-info"></p>
+          </div>
+          <div class="row"><button class="btn quiet small" type="button" id="prev">Previous</button><button class="btn quiet small" type="button" id="next">Next film</button></div>
+        </div>
+      </article>
+
+      <article class="card c-staff">
+        <header>
+          <h2>Employee records</h2>
+          <p>An API for employee records, with accounts, hashed passwords and sign-in.</p>
+          <p class="stack">January 2025 · Node.js, Express, MongoDB</p>
+          <a class="code" href="https://github.com/IanAc24/Projects/tree/main/CrudOpenS">View code<span class="sr"> for Employee records</span> on GitHub</a>
+        </header>
+        <div class="demo">
+          <div class="row"><button class="btn small" type="button" id="sign">Sign in to edit</button></div>
+          <div class="staff" id="staff" data-locked="true">
+            <ul id="people" aria-label="Employees"></ul>
+            <form class="row" id="hire">
+              <input name="person" pattern=".*\S.*" title="Type at least one letter" maxlength="20" placeholder="Name" aria-label="Employee name" required>
+              <input name="job" pattern=".*\S.*" title="Type at least one letter" maxlength="20" placeholder="Job" aria-label="Job title" required>
+              <button class="btn small" type="submit">Add</button>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <article class="card c-first">
+        <header>
+          <h2>My first web pages</h2>
+          <p>Where I started: a movie site, forms and small scripts.</p>
+          <p class="stack">July 2024 · HTML, CSS, JavaScript</p>
+          <a class="code" href="https://github.com/IanAc24/Projects/tree/main/SE111_202440">View code<span class="sr"> for My first web pages</span> on GitHub</a>
+        </header>
+        <div class="demo">
+          <img src="assets/img/first-pages.webp" width="800" height="500" loading="lazy" alt="One of my first pages: a movie site with a teal background and a large film poster">
+        </div>
+      </article>
+    </div>
+    <p class="stack note">The demos are small remakes for this page, with made-up data.</p>
+    <nav class="pager" aria-label="More projects"><a href="ufc.html">← UFC Command Center</a><a href="eva.html">EVA →</a></nav>
+  </main>
+
+  <footer class="wrap" id="contact">
+    <h2>Contact</h2>
+    <p><a href="mailto:ianac2424@gmail.com">ianac2424@gmail.com</a></p>
+  </footer>
+</body>
+</html>
