@@ -3,202 +3,199 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ian’s software projects</title>
-  <meta name="description" content="Web and mobile apps built by Ian, with screenshots and code.">
+  <title>Ian’s projects</title>
+  <meta name="description" content="Web and mobile projects, each with a small demo to try.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ian’s software projects">
-  <meta property="og:description" content="Web and mobile apps, with screenshots and code.">
-  <meta name="theme-color" content="#ffc83d">
+  <meta property="og:title" content="Ian’s projects">
+  <meta property="og:description" content="Web and mobile projects, each with a small demo to try.">
+  <meta name="theme-color" content="#0e1517">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap bar">
+    <p class="name">Ian</p>
+    <nav aria-label="Main">
+      <a href="https://github.com/IanAc24">GitHub</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-  <div class="hero">
-    <header class="bar wrap">
-      <a class="name" href="#main">Ian</a>
-      <nav aria-label="Main">
-        <a href="#work">Latest project</a>
-        <a href="#earlier">Earlier projects</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
-
-    <div class="hero-grid wrap" id="main" tabindex="-1">
-      <div class="hero-copy">
-        <h1>Software projects</h1>
-        <p>Web and mobile apps I’ve built, from my first web pages to my latest app.</p>
-        <div class="actions">
-          <a class="btn" href="#work">See the latest</a>
-          <a class="btn btn-line" href="https://github.com/IanAc24">Go to my GitHub</a>
-        </div>
-      </div>
-      <div class="hero-art">
-        <img class="shot-desk" src="assets/img/desktop-en-light.webp" width="1600" height="1000" alt="Home screen of my finance app on a computer: how much you can spend today, spending by category and recent expenses" fetchpriority="high">
-        <img class="shot-phone" src="assets/img/savings-en-light.webp" width="640" height="1385" alt="Savings screen of the same app on a phone, with a piggy bank filled to 66 percent of a goal">
-      </div>
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="intro">
+      <h1>Projects</h1>
+      <p>Try the small demos.</p>
     </div>
-  </div>
 
-  <main>
-    <section class="work" id="work" aria-labelledby="work-title">
-      <div class="wrap work-intro">
-        <h2 id="work-title">I AM POOR FOR NOW</h2>
-        <div>
-          <p class="lead">A personal finance app that answers one question: how much can I spend today?</p>
-          <p>It tracks income, bills, budgets and savings in two currencies and two languages. I built it with one teammate. I led the design and interface, and my teammate led the database.</p>
-          <p class="links"><a href="https://github.com/IanAc24/Finance_App">Read the code on GitHub</a></p>
-        </div>
-      </div>
-
-      <div class="stage" id="stage" data-theme="light">
-        <div class="wrap">
-          <div class="switches" id="switches" hidden>
-            <div class="switch" role="group" aria-label="App language">
-              <button type="button" data-lang="en" aria-pressed="true">English</button>
-              <button type="button" data-lang="es" aria-pressed="false" lang="es">Español</button>
-            </div>
-            <div class="switch" role="group" aria-label="App theme">
-              <button type="button" data-theme="light" aria-pressed="true">Light</button>
-              <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+    <div class="grid">
+      <article class="card c-pig">
+        <header>
+          <h2><a href="https://github.com/IanAc24/Finance_App">Personal finance app</a></h2>
+          <p>Shows how much you can spend each day and helps you save. Built with one teammate; I led the design and interface.</p>
+          <p class="stack">October 2026 · React, Vite, Firebase, SQLite</p>
+        </header>
+        <div class="demo">
+          <div class="pig" id="pig">
+            <svg viewBox="0 0 240 200" role="img" aria-label="Piggy bank that fills as you save">
+              <defs><clipPath id="belly"><ellipse cx="116" cy="120" rx="78.5" ry="56.5"/></clipPath></defs>
+              <ellipse class="pig-shadow" cx="116" cy="193" rx="80" ry="5.5"/>
+              <rect class="pig-line pig-soft" x="66" y="156" width="24" height="32" rx="12"/>
+              <rect class="pig-line pig-soft" x="142" y="156" width="24" height="32" rx="12"/>
+              <path class="pig-line" d="M38 114 C22 114 17 91 31 89 C41 88 43 98 35 99"/>
+              <ellipse class="pig-soft" cx="116" cy="120" rx="80" ry="58"/>
+              <g clip-path="url(#belly)"><rect class="pig-level" id="pig-level" x="30" y="60" width="172" height="122"/></g>
+              <ellipse class="pig-line" cx="116" cy="120" rx="80" ry="58"/>
+              <rect class="pig-line pig-soft" x="186" y="102" width="32" height="30" rx="13"/>
+              <circle class="pig-dot" cx="210" cy="110" r="2.6"/><circle class="pig-dot" cx="210" cy="124" r="2.6"/>
+              <path class="pig-line pig-soft" d="M136 76 L150 47 L177 82"/>
+              <circle class="pig-dot" cx="166" cy="104" r="4.4"/>
+              <rect class="pig-slot" x="79" y="57.5" width="42" height="10" rx="5"/>
+            </svg>
+            <span class="coin" id="coin" aria-hidden="true">$</span>
+          </div>
+          <div class="pig-side">
+            <p class="big" id="saved">$60</p>
+            <p id="goal" aria-live="polite">$40 to go for a $100 goal</p>
+            <div class="row">
+              <button class="btn" type="button" id="deposit">Save $10</button>
+              <button class="btn quiet" type="button" id="withdraw">Take $10</button>
             </div>
           </div>
-          <div class="phones" tabindex="0" role="group" aria-label="App screens">
-            <figure>
-              <img data-screen="home" src="assets/img/home-en-light.webp" width="640" height="1385" loading="lazy" alt="Home screen showing the amount you can spend today">
-              <figcaption>Home sets aside bills and savings first, then shows a daily amount.</figcaption>
-            </figure>
-            <figure>
-              <img data-screen="savings" src="assets/img/savings-en-light.webp" width="640" height="1385" loading="lazy" alt="Savings screen with a piggy bank and a goal">
-              <figcaption>The piggy bank fills toward a goal as you save.</figcaption>
-            </figure>
-            <figure>
-              <img data-screen="stats" src="assets/img/stats-en-light.webp" width="640" height="1385" loading="lazy" alt="Statistics screen with spending bars and past pay periods">
-              <figcaption>Statistics compares days, months and past pay periods.</figcaption>
-            </figure>
-          </div>
-          <p class="note">Real screens from the app, filled with its sample data.</p>
-        </div>
-      </div>
-
-      <div class="wrap work-detail">
-        <div>
-          <h3>What I worked on</h3>
-          <ul>
-            <li>The design system: colors, type, light and dark themes, phone and desktop layouts</li>
-            <li>The Home, Add, History, Income and Savings screens</li>
-            <li>Data storage for income sources, savings goals and yearly reports</li>
-            <li>PDF export, backup and restore</li>
-            <li>Browser tests, plus tests against the real Firebase project</li>
-          </ul>
-          <p class="stack">React, Vite, Firebase, SQLite, Vitest, Playwright</p>
-        </div>
-        <div>
-          <h3>Details that matter</h3>
-          <dl>
-            <dt>Money never drifts</dt>
-            <dd>Amounts are stored as whole cents, so sums don’t pick up rounding errors.</dd>
-            <dt>The animation tells the truth</dt>
-            <dd>The coin drops into the piggy bank only after the deposit is confirmed as saved.</dd>
-            <dt>Changes are checked</dt>
-            <dd>1,298 automated unit tests cover money, dates, storage and translations.</dd>
-          </dl>
-        </div>
-      </div>
-
-      <div class="wrap earlier" id="earlier">
-        <h2>Earlier projects</h2>
-        <p class="earlier-intro">What I built while learning, oldest first. The code is as I wrote it then.</p>
-        <ol class="rows">
-          <li>
-            <p class="when">July 2024</p>
-            <div>
-              <h3><a href="https://github.com/IanAc24/Projects/tree/main/SE111_202440">My first web pages</a></h3>
-              <p>Small pages, a movie site, forms and a lot of CSS practice.</p>
-              <p class="stack">HTML, CSS, JavaScript</p>
-              <img class="row-pic" src="assets/img/first-pages.webp" width="800" height="500" loading="lazy" alt="Movie page with a teal background and a large film poster">
-            </div>
-          </li>
-          <li>
-            <p class="when">January 2025</p>
-            <div>
-              <h3><a href="https://github.com/IanAc24/Projects/tree/main/CrudOpenS">Employee records</a></h3>
-              <p>An API to create, read, update and delete employee records, with accounts, hashed passwords and sign-in.</p>
-              <p class="stack">Node.js, Express, MongoDB</p>
-            </div>
-          </li>
-          <li>
-            <p class="when">February 2025</p>
-            <div>
-              <h3><a href="https://github.com/IanAc24/Projects/tree/main/BlockBuster.WebApp">Movie catalog</a></h3>
-              <p>My first C# website, listing movies from a database.</p>
-              <p class="stack">C#, ASP.NET Core MVC</p>
-            </div>
-          </li>
-          <li>
-            <p class="when">February 2025</p>
-            <div>
-              <h3><a href="https://github.com/IanAc24/Projects/tree/main/WEBSOCKETAPP">Live chat</a></h3>
-              <p>Messages appear for everyone right away, next to a list of who is online.</p>
-              <p class="stack">Node.js, Socket.IO</p>
-              <img class="row-pic" src="assets/img/live-chat.webp" width="800" height="500" loading="lazy" alt="Chat window with messages from three people and a list of active users">
-            </div>
-          </li>
-          <li>
-            <p class="when">March 2025</p>
-            <div>
-              <h3><a href="https://github.com/IanAc24/Projects/tree/main/BookStore-Final">Bookstore</a></h3>
-              <p>A site to browse and manage books, authors and genres.</p>
-              <p class="stack">C#, ASP.NET Core MVC, SQL Server</p>
-            </div>
-          </li>
-          <li>
-            <p class="when">April 2025</p>
-            <div>
-              <h3><a href="https://github.com/IanAc24/Projects/tree/main/project-Hiroshima">Hiroshima E-Sports</a></h3>
-              <p>A site for an e-sports team, with player profiles, championship results and a theme switch.</p>
-              <p class="stack">React, React Router</p>
-              <img class="row-pic" src="assets/img/esports.webp" width="800" height="500" loading="lazy" alt="Players page with the team logo and two player cards">
-            </div>
-          </li>
-          <li>
-            <p class="when">December 2025</p>
-            <div>
-              <h3><a href="https://github.com/IanAc24/Projects/tree/main/FinanceApp">Finance tracker for phones</a></h3>
-              <p>My first take on a money app: log purchases on a phone, with a C# API on AWS EC2 and a MySQL database on RDS. It led to the app above.</p>
-              <p class="stack">React Native, TypeScript, C#, AWS</p>
-            </div>
-          </li>
-        </ol>
-        <p class="ask"><a href="https://github.com/IanAc24/Projects">See all my old projects on GitHub</a></p>
-      </div>
-
-      <!-- ADD A PROJECT: copy this block, remove the comment marks and fill it in.
-      <article class="wrap project">
-        <h2>Project name</h2>
-        <div>
-          <p class="lead">What it does and who it is for, in one sentence.</p>
-          <p>What you built, the hardest part, and how you solved it.</p>
-          <p class="stack">Java, SQL</p>
-          <p class="links"><a href="https://github.com/IanAc24/REPO">Read the code on GitHub</a></p>
         </div>
       </article>
-      -->
-    </section>
 
+      <article class="card c-spend">
+        <header>
+          <h2><a href="https://github.com/IanAc24/Projects/tree/main/FinanceApp">Finance tracker for phones</a></h2>
+          <p>Log a purchase and see the total.</p>
+          <p class="stack">December 2025 · React Native, C#, AWS</p>
+        </header>
+        <div class="demo">
+          <form class="phone" id="spend">
+            <p class="big" id="spent">$27.50</p>
+            <ul id="purchases" aria-label="Purchases"></ul>
+            <div class="row">
+              <input name="what" maxlength="18" placeholder="Bought" aria-label="What you bought" required>
+              <input class="short" name="cost" type="number" min="0.01" max="9999" step="0.01" placeholder="$" aria-label="Price in dollars" required>
+              <button class="btn small" type="submit">Add</button>
+            </div>
+          </form>
+        </div>
+      </article>
+
+      <article class="card c-team">
+        <header>
+          <h2><a href="https://github.com/IanAc24/Projects/tree/main/project-Hiroshima">Hiroshima E-Sports</a></h2>
+          <p>A website for an e-sports team.</p>
+          <p class="stack">April 2025 · React</p>
+        </header>
+        <div class="demo">
+          <div class="team" id="team" data-look="light">
+            <img src="assets/img/team-logo.webp" width="200" height="200" loading="lazy" alt="Hiroshima E-Sports logo, a skull with a gas mask">
+            <div>
+              <div class="row" role="group" aria-label="Player role" id="roles">
+                <button type="button" aria-pressed="true">Strategist</button>
+                <button type="button" aria-pressed="false">Duelist</button>
+                <button type="button" aria-pressed="false">Vanguard</button>
+              </div>
+              <p id="heroes" aria-live="polite">Rocket, Luna, Loki, Mantis</p>
+              <button type="button" class="look" id="look">Switch to dark</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card c-books">
+        <header>
+          <h2><a href="https://github.com/IanAc24/Projects/tree/main/BookStore-Final">Bookstore</a></h2>
+          <p>Manage books, authors and genres.</p>
+          <p class="stack">March 2025 · C#, ASP.NET Core MVC, SQL Server</p>
+        </header>
+        <div class="demo">
+          <div class="row" role="group" aria-label="Genre" id="genres"></div>
+          <div class="shelf" id="shelf"></div>
+          <p id="book" aria-live="polite">Pick a book from the shelf.</p>
+        </div>
+      </article>
+
+      <article class="card c-chat">
+        <header>
+          <h2><a href="https://github.com/IanAc24/Projects/tree/main/WEBSOCKETAPP">Live chat</a></h2>
+          <p>Send a message and it shows up for everyone right away.</p>
+          <p class="stack">February 2025 · Node.js, Socket.IO</p>
+        </header>
+        <div class="demo">
+          <div class="chats" id="chats">
+            <form class="chat" data-user="Ana">
+              <p class="who">Ana</p>
+              <ul aria-label="Ana’s messages"></ul>
+              <div class="row"><input name="text" maxlength="60" autocomplete="off" placeholder="Write as Ana" aria-label="Write as Ana"><button class="btn small" type="submit">Send</button></div>
+            </form>
+            <form class="chat" data-user="Leo">
+              <p class="who">Leo</p>
+              <ul aria-label="Leo’s messages"></ul>
+              <div class="row"><input name="text" maxlength="60" autocomplete="off" placeholder="Write as Leo" aria-label="Write as Leo"><button class="btn small" type="submit">Send</button></div>
+            </form>
+          </div>
+        </div>
+      </article>
+
+      <article class="card c-films">
+        <header>
+          <h2><a href="https://github.com/IanAc24/Projects/tree/main/BlockBuster.WebApp">Movie catalog</a></h2>
+          <p>Browse films from a database.</p>
+          <p class="stack">February 2025 · C#, ASP.NET Core MVC</p>
+        </header>
+        <div class="demo">
+          <div class="ticket" id="ticket" aria-live="polite">
+            <p class="film-year"></p>
+            <h3></h3>
+            <p class="film-info"></p>
+          </div>
+          <div class="row"><button class="btn quiet small" type="button" id="prev">Previous</button><button class="btn quiet small" type="button" id="next">Next film</button></div>
+        </div>
+      </article>
+
+      <article class="card c-staff">
+        <header>
+          <h2><a href="https://github.com/IanAc24/Projects/tree/main/CrudOpenS">Employee records</a></h2>
+          <p>Add and remove employees, but only after signing in.</p>
+          <p class="stack">January 2025 · Node.js, Express, MongoDB</p>
+        </header>
+        <div class="demo">
+          <div class="staff" id="staff" data-locked="true">
+            <ul id="people" aria-label="Employees"></ul>
+            <form class="row" id="hire">
+              <input name="person" maxlength="20" placeholder="Name" aria-label="Employee name" required>
+              <input name="job" maxlength="20" placeholder="Job" aria-label="Job title" required>
+              <button class="btn small" type="submit">Add</button>
+            </form>
+          </div>
+          <div class="row"><button class="btn small" type="button" id="sign">Sign in to edit</button></div>
+        </div>
+      </article>
+
+      <article class="card c-first">
+        <header>
+          <h2><a href="https://github.com/IanAc24/Projects/tree/main/SE111_202440">My first web pages</a></h2>
+          <p>Where it started.</p>
+          <p class="stack">July 2024 · HTML, CSS, JavaScript</p>
+        </header>
+        <div class="demo">
+          <img src="assets/img/first-pages.webp" width="800" height="500" loading="lazy" alt="One of my first pages: a movie site with a teal background and a large film poster">
+        </div>
+      </article>
+
+    </div>
+    <p class="stack note">The demos are small remakes for this page, with made-up data. Each title opens the real code.</p>
   </main>
 
-  <footer class="contact" id="contact">
-    <div class="wrap">
-      <h2>Contact</h2>
-      <p><a class="mail" href="mailto:ianac2424@gmail.com">ianac2424@gmail.com</a></p>
-      <ul>
-        <li><a href="https://github.com/IanAc24">GitHub</a></li>
-      </ul>
-    </div>
+  <footer class="wrap" id="contact">
+    <h2>Contact</h2>
+    <p><a href="mailto:ianac2424@gmail.com">ianac2424@gmail.com</a></p>
   </footer>
 </body>
 </html>
