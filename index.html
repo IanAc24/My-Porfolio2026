@@ -31,6 +31,77 @@
     </div>
 
     <div class="grid">
+      <article class="card c-eva">
+        <header>
+          <h2>EVA</h2>
+          <p>A Windows assistant that runs on your own PC. It asks before it writes files, opens apps or sends anything out.</p>
+          <p>Private project, in final testing. I built it by directing a team of AI coding agents.</p>
+          <p class="stack">December 2026 · Python, Electron, React, TypeScript, SQLite</p>
+        </header>
+        <div class="demo eva" id="eva">
+          <p class="eva-top"><span>EVA</span> <span id="eva-state">Idle</span></p>
+          <div class="eva-main" id="eva-main" aria-live="polite">
+            <p class="eva-line">What do you need?</p>
+          </div>
+          <div class="row" role="group" aria-label="Ask EVA" id="asks">
+            <button type="button" data-ask="timer">Set a 10 minute timer</button>
+            <button type="button" data-ask="cloud">Ask Claude to review my plan</button>
+            <button type="button" data-ask="app">Open my music app</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card c-reel">
+        <header>
+          <h2>I Reel</h2>
+          <p>A Windows player for whole folders of videos, music and pictures. Your phone is the remote, with nothing to install.</p>
+          <p>I designed and directed it, and Claude wrote the code.</p>
+          <p class="stack">December 2026 · Electron, JavaScript, FFmpeg, SQLite, WebRTC</p>
+        </header>
+        <div class="demo reel" id="reel" data-film="0">
+          <div class="screen">
+            <svg class="scene" viewBox="0 0 640 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop class="sky-1" offset="0"/><stop class="sky-2" offset="0.65"/></linearGradient></defs>
+              <rect width="640" height="380" fill="url(#sky)"/>
+              <circle class="sun" id="sun" cx="400" cy="120" r="36"/>
+              <path class="far" d="M0 210 L70 165 L150 190 L230 150 L320 205 L420 170 L510 200 L590 160 L640 185 V380 H0Z"/>
+              <path class="near" d="M0 250 L90 215 L180 255 L290 210 L380 250 L480 205 L560 245 L640 220 V380 H0Z"/>
+              <path class="city" d="M0 230 H45 V170 H95 V215 H130 V140 H185 V200 H230 V160 H285 V225 H325 V130 H380 V190 H425 V155 H480 V215 H520 V175 H575 V205 H640 V380 H0Z"/>
+              <rect class="ground" y="290" width="640" height="90"/>
+            </svg>
+            <p class="subs" id="subs"><span></span><span lang="es"></span></p>
+          </div>
+          <div class="remote" role="group" aria-label="Phone remote">
+            <p class="film" id="film"></p>
+            <p class="time" id="time"></p>
+            <div class="track"><span id="played"></span></div>
+            <div class="keys">
+              <button type="button" id="reel-prev" aria-label="Previous film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5 9 12l10 7z"/></svg></button>
+              <button type="button" id="reel-play" class="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5l11 7-11 7z"/><path class="i-pause" d="M8 5v14M16 5v14"/></svg></button>
+              <button type="button" id="reel-next" aria-label="Next film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
+            </div>
+            <button type="button" class="subs-key" id="reel-subs" aria-pressed="true">Subtitles</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card c-ufc">
+        <header>
+          <h2>UFC Command Center</h2>
+          <p>Tracks fight picks from several analysts and ranks them by the money they make, not by how often they win.</p>
+          <p>I designed and directed it and checked the data. Claude wrote the code.</p>
+          <p class="stack">December 2026 · React, Vite, Three.js, Recharts, Node</p>
+        </header>
+        <div class="demo board">
+          <div class="row" role="group" aria-label="Rank analysts by" id="rank">
+            <button type="button" data-by="wins" aria-pressed="true">Rank by wins</button>
+            <button type="button" data-by="profit" aria-pressed="false">Rank by profit</button>
+          </div>
+          <ol id="analysts"></ol>
+          <p id="verdict" aria-live="polite"></p>
+        </div>
+      </article>
+
       <article class="card c-pig">
         <header>
           <h2><a href="https://github.com/IanAc24/Finance_App">Personal finance app</a></h2>
@@ -190,7 +261,7 @@
       </article>
 
     </div>
-    <p class="stack note">The demos are small remakes for this page, with made-up data. Each title opens the real code.</p>
+    <p class="stack note">The demos are small remakes for this page, with made-up data. Underlined titles open the real code.</p>
   </main>
 
   <footer class="wrap" id="contact">

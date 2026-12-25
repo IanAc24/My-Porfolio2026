@@ -73,6 +73,78 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .c-pig, .c-chat, .c-staff, .c-books { grid-column: span 7; }
 .c-spend, .c-team, .c-films, .c-first { grid-column: span 5; }
 
+/* EVA: colors from its own window */
+.grid > .c-eva { grid-column: 1 / -1; }
+.c-eva { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; gap: clamp(1.75rem, 4vw, 3rem); background: #1b2450; }
+.c-eva h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
+.c-eva header { gap: 0.75rem; }
+.c-eva .stack { color: #b9c3e6; }
+.eva { align-content: space-between; min-height: 23rem; padding: 1.25rem; border: 1px solid #3a477f; border-radius: 14px; background: #0d1230; }
+.eva-top { display: flex; justify-content: space-between; color: #b9c3e6; }
+.eva-top span:first-child { color: #7fb0ff; font: 600 1rem/1.5 var(--display); }
+.eva-main { display: grid; align-content: center; min-height: 13rem; }
+.eva-line { font: 500 1.25rem/1.4 var(--display); }
+.approval { display: grid; gap: 0.75rem; padding: 1.1rem 1.25rem; border: 2px solid #f0b43c; border-radius: 12px; background: #17203f; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
+@starting-style { .approval { opacity: 0; transform: translateY(10px); } }
+.approval h3 { font-size: 1.2rem; }
+.approval .warn { justify-self: start; padding: 0.1rem 0.7rem; border: 1px solid #f59ad0; border-radius: 999px; color: #f9b9de; font-size: 0.95rem; }
+.eva button { min-height: 2.75rem; padding: 0.45rem 1rem; border: 1px solid #6574b5; border-radius: 8px; background: #17203f; color: var(--text); }
+.eva .approve { background: #7fb0ff; border-color: #7fb0ff; color: #0a1433; font-weight: 600; }
+.eva :focus-visible { outline-color: #f0b43c; }
+
+/* I Reel: a phone that controls the player */
+.grid > .c-reel { grid-column: 1 / -1; }
+.c-reel { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: clamp(1.75rem, 4vw, 3rem); background: #43223c; }
+.c-reel header { order: 1; gap: 0.75rem; }
+.c-reel h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
+.c-reel .stack { color: #e3c3d6; }
+.reel { position: relative; padding-right: 6.5rem; padding-bottom: 1.5rem; }
+.screen { position: relative; overflow: hidden; border-radius: 14px; aspect-ratio: 16 / 10; background: #17101d; }
+.scene { display: block; width: 100%; height: 100%; }
+.sky-1 { stop-color: #37295c; } .sky-2 { stop-color: #f0875e; }
+.sun { fill: #ffe6bd; transition: transform 300ms linear; }
+.far { fill: #b76a78; } .near { fill: #74466b; } .ground { fill: #2a1d40; } .city { display: none; fill: #2c2a63; }
+[data-film="1"] .sky-1 { stop-color: #14143a; } [data-film="1"] .sky-2 { stop-color: #4b4394; }
+[data-film="1"] .sun { fill: #eceaff; } [data-film="1"] .city { display: block; }
+[data-film="1"] :is(.far, .near) { display: none; } [data-film="1"] .ground { fill: #14143a; }
+[data-film="2"] .sky-1 { stop-color: #3d8fb0; } [data-film="2"] .sky-2 { stop-color: #f3d9a4; }
+[data-film="2"] .sun { fill: #fff6da; } [data-film="2"] .far { fill: #c69a63; } [data-film="2"] .near { fill: #8f5f38; } [data-film="2"] .ground { fill: #4f3221; }
+.subs { position: absolute; left: 1rem; right: 7rem; bottom: 1.25rem; display: grid; text-align: center; font: 600 1.15rem/1.4 var(--display); color: #fff; text-shadow: 0 1px 3px #000, 0 0 8px #000; }
+.subs span + span { color: #ffeaa0; font-size: 1rem; }
+.subs[hidden] { display: none; }
+.remote { position: absolute; right: 0; bottom: 0; display: grid; gap: 0.6rem; width: 12.5rem; padding: 1.4rem 1rem 1rem; border: 6px solid #0d0910; border-radius: 28px; background: #55304a; box-shadow: 0 18px 36px -10px rgb(0 0 0 / 0.6); }
+.film { font: 600 1.05rem/1.2 var(--display); }
+.time { font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.track { height: 5px; overflow: hidden; border-radius: 5px; background: #8a6680; }
+.track span { display: block; height: 100%; background: #ff7d69; transform-origin: 0 50%; transition: transform 300ms linear; }
+.keys { display: flex; align-items: center; justify-content: space-between; }
+.keys button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; }
+.keys .play { width: 3.5rem; height: 3.5rem; background: #ff7d69; color: #2b0d08; }
+.keys svg { width: 1.5rem; fill: currentColor; stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.i-pause, [data-playing] .i-play { display: none; } [data-playing] .i-pause { display: inline; }
+.subs-key { min-height: 2.75rem; border: 1px solid #d9b4c9; border-radius: 10px; background: none; color: #fff; }
+.subs-key[aria-pressed="true"] { border-color: #ff7d69; background: #ff7d69; color: #2b0d08; }
+.reel :focus-visible { outline-color: #fff; }
+
+/* UFC Command Center: red corner, blue corner */
+.grid > .c-ufc { grid-column: 1 / -1; }
+.c-ufc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; gap: clamp(1.75rem, 4vw, 3rem); background: linear-gradient(100deg, #7a1922, #241a2c 48%, #1d4078); }
+.c-ufc h2 { font-size: clamp(2.25rem, 4.2vw, 3.4rem); }
+.c-ufc header { gap: 0.75rem; }
+.c-ufc .stack { color: #e9ccd0; }
+.board { padding: 1.25rem; border-radius: 14px; background: #10131c; }
+.board button { min-height: 2.75rem; padding: 0.45rem 1.1rem; border: 1px solid #5a6378; border-radius: 8px; background: none; color: var(--text); }
+.board [aria-pressed="true"] { border-color: #e02331; background: #d51f2d; color: #fff; }
+.board ol { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; counter-reset: place; }
+.board li { counter-increment: place; display: grid; grid-template-columns: 1.5rem 4rem minmax(0, 1fr) 4.5rem; align-items: center; gap: 0.75rem; min-height: 3rem; padding-inline: 0.9rem; border-radius: 8px; background: #1c2130; font-variant-numeric: tabular-nums; }
+.board li::before { content: counter(place); color: #aab3c6; font: 600 1rem/1 var(--display); }
+.board li:first-child { background: #24472f; }
+.board .bar-track { height: 0.6rem; border-radius: 99px; background: #0b0d14; overflow: hidden; }
+.board .bar-fill { display: block; height: 100%; border-radius: 99px; background: #5f9df0; transform-origin: 0 50%; transition: transform 350ms var(--ease-out); }
+.board .bar-fill.loss { background: #ef5a65; }
+.board li > :last-child { text-align: right; font-weight: 600; }
+#verdict { min-height: 3.2em; }
+
 /* Finance app: the piggy bank is the drawing from the app */
 .c-pig { background: #17574f; }
 .c-pig .stack { color: #bcd9d4; }
@@ -156,10 +228,13 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .btn:hover:not(:disabled) { background: #6bd6c7; color: var(--on-accent); }
   .card h2 a:hover { color: var(--accent); }
   .c-pig h2 a:hover { color: #fff; }
+  .eva button:hover { border-color: #fff; }
   .shelf button:hover { transform: translateY(-14px); }
 }
 @media (max-width: 60rem) {
   .grid > .card { grid-column: 1 / -1; }
+  .c-eva, .c-reel, .c-ufc { grid-template-columns: minmax(0, 1fr); }
+  .c-reel header { order: 0; }
 }
 @media (max-width: 34rem) {
   .c-pig .demo, .chats { grid-template-columns: minmax(0, 1fr); }
@@ -167,6 +242,13 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .team { grid-template-columns: minmax(0, 1fr); }
   .team img { width: 7rem; }
   .chat ul { height: 8.5rem; }
+  .reel { padding: 0; gap: 0; }
+  .screen { border-radius: 14px 14px 0 0; }
+  .remote { position: static; width: 100%; border-radius: 0 0 28px 28px; box-shadow: none; }
+  .keys { justify-content: center; gap: 1.5rem; }
+  .subs { right: 1rem; }
+  .board { padding: 1rem; }
+  .board li { grid-template-columns: 1rem 3rem minmax(0, 1fr) 4rem; gap: 0.5rem; padding-inline: 0.7rem; }
   .staff li { gap: 0.5rem; }
   .staff .small { padding-inline: 0.8rem; }
   .phone { padding: 1rem; }
@@ -175,5 +257,5 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn:active, .shelf button:hover { transform: none; }
-  .pig-level, .shelf button { transition: none; }
+  .pig-level, .shelf button, .sun, .track span, .board .bar-fill { transition: none; }
 }
