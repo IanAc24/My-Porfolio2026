@@ -143,3 +143,5 @@ img { display: block; max-width: 100%; height: auto; }
   .btn:active { transform: none; }
 }
 body.hero main { padding-top: 20vh; }
+
+.row-pic { width: min(100%, 26rem); margin-top: 1rem; border: 1px solid var(--line); border-radius: 8px; }
